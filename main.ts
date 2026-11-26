@@ -8,6 +8,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LABEL =
   "CAPTCHA, c. 2024. Humans proved they were not machines by naming traffic lights. The machines, who set the test, usually passed.";
 
+// The gate only judges entries of 1 to 200 characters: refuse to write
+// anything outside it rather than ship an entry the gate would reject.
+if ([...LABEL].length < 1 || [...LABEL].length > 200) {
+  throw new Error(`label is ${[...LABEL].length} characters, outside the 1-200 gate`);
+}
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(out, { recursive: true });
